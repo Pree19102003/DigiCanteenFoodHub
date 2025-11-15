@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiCanteen - {% block title %}Home{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+    <div class="header-nav container">
+        <p>🍴 DigiCanteen FoodHub</p>
+        <div>
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}!</span>
+                <a href="{% url 'menu_list' %}">Menu</a>
+                <a href="{% url 'view_cart' %}">Cart</a>
+                <a href="{% url 'track_orders' %}">Orders</a>
+                <a href="{% url 'user_logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'user_login' %}">User Login</a>
+                {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message message-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock content %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block title %}New User Registration{% endblock %}
+
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+        <h2>New User Registration</h2>
+        
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" value="{{ username|default_if_none:'' }}" required><br>
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br>
+        
+        <label for="password2">Confirm Password:</label>
+        <input type="password" id="password2" name="password2" required><br>
+        
+        <button type="submit">Register</button>
+        
+        <p style="text-align: center; margin-top: 15px;">
+            Already have an account? <a href="{% url 'user_login' %}">Login here</a>.
+        </p>
+    </form>
+{% endblock content %}

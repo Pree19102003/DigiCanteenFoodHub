@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Canteen Menu{% endblock %}
+
+{% block content %}
+
+    <h2>Canteen Menu</h2>
+
+    <form method="get" style="max-width: none; box-shadow: none; margin: 0 0 20px 0; padding: 0; background: none;">
+        <input type="text" name="q" placeholder="Search food items..." value="{{ query|default_if_none:'' }}" style="width: 300px;">
+        <button type="submit">Search</button>
+    </form>
+
+    <ul class="food-grid">
+        {% for item in food_items %}
+        <li class="food-card">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+            {% else %}
+                <img src="{% static 'core/placeholder.png' %}" alt="{{ item.name }}"> 
+            {% endif %}
+            <div class="card-content">
+                <h3>{{ item.name }}</h3>
+                <p class="price">₹{{ item.price }}</p>
+                <p>{{ item.description|truncatechars:100 }}</p>
+                {% if user.is_authenticated %}
+                    {% if item.is_available %}
+                        <a href="{% url 'add_to_cart' item.id %}" class="btn">Add to Cart</a>
+                    {% else %}
+                        <p style="color: var(--error-color); font-weight: bold;">Out of Stock</p>
+                    {% endif %}
+                {% else %}
+                    <p style="color: var(--secondary-color);">Login to order.</p>
+                {% endif %}
+            </div>
+        </li>
+        {% empty %}
+        <li>No food items available yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock content %}

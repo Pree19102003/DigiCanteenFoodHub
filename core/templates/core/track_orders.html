@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% block title %}Track Orders{% endblock %}
+
+{% block content %}
+    <h2>Your Orders</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="food-card" style="margin-bottom: 20px; box-shadow: none; border: 1px solid #dee2e6;">
+            <div class="card-content">
+                <h3>Order #{{ order.id }} ({{ order.created_at|date:"M d, H:i" }})</h3>
+                <p>Status: <span class="status-{{ order.status|lower }}">
+                    {{ order.status }}
+                </span></p>
+                
+                <table style="margin-top: 10px;">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order.parsed_items %}
+                        <tr>
+                            <td>{{ item.name }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>₹{{ item.price }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <p style="text-align: right; font-size: 1.1rem; font-weight: bold;">Total: ₹{{ order.total_amount }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't placed any orders yet. <a href="{% url 'menu_list' %}">View the Menu</a></p>
+    {% endif %}
+{% endblock content %}
